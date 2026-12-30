@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11161f">
+<title>TrapRex · Estudos de caso técnicos</title>
+<meta name="description" content="Sete estudos de caso interativos: arquitetura, decisões, fluxos demonstrativos e limites reais de projetos de software.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="site-shell">
+<header class="topbar">
+  <a class="brand" href="https://traprex-linux.vercel.app/"><span class="brandmark" aria-hidden="true">›_</span><span class="brandtext">TRAPREX<span> LABS / PORTFÓLIO</span><small>ENGENHARIA DE SOFTWARE · THOMAS HENRIQUE</small></span></a>
+  <nav class="topnav" aria-label="Navegação principal"><a href="https://traprex-linux.vercel.app/">← Desktop TrapRex</a><a href="https://github.com/traprex" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+</header>
+<section class="hero">
+  <div class="hero-text"><div class="kicker"><span class="pulse"></span> ESTÚDIO DE ENGENHARIA &nbsp; / &nbsp; COLEÇÃO 01</div>
+    <h1>Além da interface.<br><em>Por dentro do código.</em></h1>
+    <p>Explore como cada laboratório resolve um problema: arquitetura, regras, escolhas, testes e limitações. Percorra cenários técnicos e prepare perguntas de entrevista.</p>
+  </div>
+  <aside class="hero-stats" aria-label="Resumo da coleção">
+    <div><span>07</span><small>Estudos de caso</small></div><div><span>14</span><small>Fluxos guiados</small></div>
+    <p><span class="pulse"></span> DEMONSTRAÇÕES EDUCACIONAIS</p>
+  </aside>
+</section>
+<div class="workspace">
+  <aside class="projects-pane">
+    <div class="pane-heading"><span class="kicker">01 / SELECIONE O PROJETO</span><span class="pane-count">07</span></div>
+    <div class="project-list" id="project-list" aria-label="Lista dos estudos de caso"></div>
+    <div class="manifesto"><strong>O que esta página é</strong><p>Um guia para navegar nas implementações de portfólio, não uma declaração de experiência de produção. A arquitetura e os casos foram documentados a partir dos repositórios.</p></div>
+  </aside>
+  <main id="main-content" class="case-main" tabindex="-1">
+    <section class="case-header surface">
+      <div class="case-meta"><span id="case-index" class="case-number">01 / 07</span><span id="case-domain" class="domain-tag"></span><span class="mode" id="case-mode"><span class="pulse"></span></span></div>
+      <div class="title-row"><div><div class="kicker muted">ESTUDO DE CASO</div><h2 id="case-title"></h2><h3 id="case-headline"></h3></div><div class="case-emblem" aria-hidden="true" id="case-emblem">01</div></div>
+      <p id="case-summary" class="summary"></p>
+      <div id="case-stack" class="pills" aria-label="Tecnologias"></div>
+      <div class="case-links"><a id="demo" class="cta" target="_blank" rel="noopener noreferrer">Abrir demonstração <span>↗</span></a><a id="repo" class="cta secondary" target="_blank" rel="noopener noreferrer">Ver repositório <span>↗</span></a><span id="demo-hint" class="hint"></span></div>
+    </section>
+    <div class="tabs" role="tablist" aria-label="Conteúdo do estudo">
+      <button type="button" role="tab" aria-selected="true" aria-controls="panel-architecture" id="tab-architecture" data-panel="architecture">Arquitetura</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panel-flow" id="tab-flow" data-panel="flow" tabindex="-1">Fluxos interativos <span>↗</span></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panel-decisions" id="tab-decisions" data-panel="decisions" tabindex="-1">Decisões e limites</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panel-interview" id="tab-interview" data-panel="interview" tabindex="-1">Entrevista</button>
+    </div>
+    <section class="surface content-panel" id="panel-architecture" role="tabpanel" aria-labelledby="tab-architecture">
+      <div class="section-heading"><div><div class="kicker">02 / ARQUITETURA</div><h3>Do problema à solução</h3></div><span class="tag">MAPA DE COMPONENTES</span></div>
+      <p class="section-intro" id="problem"></p>
+      <div class="diagram-label"><span>Fluxo de dados e responsabilidades</span><span>Selecione um bloco para explorar ↓</span></div>
+      <div id="architecture" class="architecture"></div>
+      <div class="node-detail"><div><div class="kicker" id="node-type">ENTRADA</div><h4 id="node-name"></h4><code id="node-tech"></code></div><p id="node-detail" aria-live="polite"></p></div>
+      <div class="challenge"><span class="challenge-icon">✦</span><div><div class="kicker">DESAFIO TÉCNICO</div><p id="challenge"></p></div></div>
+      <button type="button" class="text-action" data-jump="flow">Explorar os cenários técnicos →</button>
+    </section>
+    <section class="surface content-panel" id="panel-flow" role="tabpanel" aria-labelledby="tab-flow" hidden>
+      <div class="section-heading"><div><div class="kicker">03 / SIMULE O RACIOCÍNIO</div><h3>O que acontece quando…</h3></div><span class="tag">EXEMPLOS ILUSTRATIVOS</span></div>
+      <p class="section-intro">Escolha um cenário e percorra o fluxo. Os exemplos descrevem regras observáveis no código, sem executar a API ou modificar dados de qualquer projeto.</p>
+      <div class="scenario-picker" id="scenarios" aria-label="Cenários disponíveis"></div>
+      <div class="scenario-goal" id="scenario-goal"></div>
+      <div class="flow-timeline" id="timeline" aria-label="Selecione uma etapa"></div>
+      <div class="flow-stage">
+        <div class="stage-top"><span class="kicker" id="step-label"></span><span class="stage-status" id="step-status"></span></div>
+        <h4 id="step-title"></h4>
+        <div class="io-grid"><div class="io-block"><span>ENTRADA</span><code id="step-input"></code></div><span class="io-arrow" aria-hidden="true">→</span><div class="io-block out"><span>SAÍDA / ESTADO</span><code id="step-output"></code></div></div>
+        <div class="rule-explain"><span class="kicker">REGRA APLICADA</span><p id="step-rule" aria-live="polite"></p></div>
+      </div>
+      <div class="flow-controls"><button type="button" id="previous" class="button">← Anterior</button><button type="button" id="restart" class="button">↺ Reiniciar</button><span id="step-count"></span><button type="button" id="next" class="button primary">Próximo →</button></div>
+    </section>
+    <section class="surface content-panel" id="panel-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
+      <div class="section-heading"><div><div class="kicker">04 / DECISÕES E TRADE-OFFS</div><h3>Por que esta abordagem?</h3></div><span class="tag">PROJETO ≠ PRODUÇÃO</span></div>
+      <p class="section-intro">Cada escolha resolve um problema e introduz limites. Entender esse equilíbrio vale mais do que listar tecnologias.</p>
+      <div class="decision-list" id="decisions"></div>
+      <section class="validation"><span class="validation-icon">✓</span><div><h4>Validação documentada</h4><p id="validation"></p></div></section>
+      <section class="limits"><h4>Limitações reais e próximos passos</h4><ul id="limits"></ul></section>
+      <button type="button" class="text-action" data-jump="interview">Preparar explicação para entrevista →</button>
+    </section>
+    <section class="surface content-panel" id="panel-interview" role="tabpanel" aria-labelledby="tab-interview" hidden>
+      <div class="section-heading"><div><div class="kicker">05 / ESTUDE PARA A ENTREVISTA</div><h3>Explique o funcionamento</h3></div><span class="tag">PRÁTICA TÉCNICA</span></div>
+      <p class="section-intro">Formule sua resposta antes de revelar os pontos técnicos. Use a demonstração e o código para aprofundar. Não é um roteiro para alegar experiência de produção.</p>
+      <div id="questions"></div>
+      <div class="study-note"><strong>Como apresentar o projeto</strong><p>Comece pelo problema, mostre uma decisão de implementação, demonstre um fluxo concreto, descreva a validação e diga honestamente o que ainda falta.</p></div>
+    </section>
+    <section class="surface source-panel"><div><div class="kicker">06 / LEIA A FONTE</div><h3>Explore a implementação</h3><p>Abra os trechos e a documentação que fundamentam este estudo de caso.</p></div><div id="sources" class="source-links"></div></section>
+    <noscript><p class="surface no-js">Ative o JavaScript para explorar os estudos interativos. Também é possível consultar os projetos diretamente no <a href="https://github.com/traprex">GitHub TrapRex</a>.</p></noscript>
+  </main>
+</div>
+<footer><span>TRAPREX / LABS · Estudos de software, demos e decisões técnicas</span><a href="https://traprex-linux.vercel.app/">Retornar ao portfólio ↗</a></footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
